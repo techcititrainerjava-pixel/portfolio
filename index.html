@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divya — CSE Developer Portfolio</title>
+<meta name="description" content="Divya's glassmorphism portfolio — CSE student, developer and creative editor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050714; --bg2:#0a0d25; --text:#f6f7ff; --muted:#a6abc5;
+  --line:rgba(255,255,255,.12); --glass:rgba(255,255,255,.065);
+  --purple:#8d6bff; --pink:#ff78c8; --cyan:#61d9ff;
+  --shadow:0 30px 100px rgba(0,0,0,.42);
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);font-family:"DM Sans",sans-serif;background:
+radial-gradient(circle at 76% 18%,rgba(124,82,255,.18),transparent 28%),
+radial-gradient(circle at 15% 70%,rgba(55,104,255,.12),transparent 26%),
+linear-gradient(135deg,var(--bg),var(--bg2) 55%,#07081a);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:60px 60px;mask-image:linear-gradient(to bottom,black,transparent 75%);z-index:-2}
+a{color:inherit;text-decoration:none}.container{width:min(1180px,calc(100% - 40px));margin:auto}
+nav{height:82px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:linear-gradient(to bottom,rgba(5,7,20,.82),rgba(5,7,20,.25));backdrop-filter:blur(18px)}
+.logo{font:700 30px "Space Grotesk";font-style:italic;letter-spacing:-2px}.logo i{color:var(--pink)}
+.navlinks{display:flex;gap:36px;color:#c7c9d9;font-size:14px}.navlinks a{position:relative;transition:.3s}.navlinks a:hover,.navlinks a.active{color:#fff}.navlinks a.active:after{content:"";position:absolute;left:0;right:0;height:2px;bottom:-13px;border-radius:10px;background:linear-gradient(90deg,var(--purple),var(--pink))}
+.navbtn,.ghost,.primary{border:1px solid var(--line);background:var(--glass);color:#fff;border-radius:16px;padding:12px 18px;backdrop-filter:blur(18px);transition:.35s;cursor:pointer}.navbtn:hover,.ghost:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25)}
+.hero{min-height:700px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:30px;padding:70px 0 100px;position:relative}
+.kicker{display:inline-flex;gap:9px;align-items:center;padding:9px 13px;border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:12px;color:#cbd0e7;font-size:13px;backdrop-filter:blur(12px)}
+.dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink));box-shadow:0 0 15px var(--pink)}
+h1{font:700 clamp(52px,6.2vw,82px)/.96 "Space Grotesk";letter-spacing:-5px;margin:27px 0 22px;max-width:720px}
+.gradient{background:linear-gradient(100deg,#fff 0%,#fff 38%,#b889ff 70%,#ff82c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;line-height:1.7;color:var(--muted);max-width:600px}.actions{display:flex;gap:14px;margin:30px 0 28px}.primary{border:0;padding:15px 21px;background:linear-gradient(110deg,#586bff,#aa66ff 55%,#ff78c8);box-shadow:0 14px 35px rgba(118,91,255,.27);font-weight:700}.primary:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 20px 45px rgba(118,91,255,.36)}
+.socials{display:flex;gap:10px}.socials a{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.04);color:#cbd0e7;transition:.3s}.socials a:hover{transform:translateY(-4px);color:#fff;border-color:rgba(255,255,255,.3)}
+.visual{height:540px;position:relative;display:grid;place-items:center}.orbit{position:absolute;width:500px;height:500px;border:1px dashed rgba(179,143,255,.3);border-radius:50%;animation:spin 28s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#d4baff;box-shadow:0 0 22px #9d6fff}.orbit:before{top:11%;left:7%}.orbit:after{right:5%;bottom:20%}
+.photo-card{width:390px;height:445px;border:1px solid rgba(255,255,255,.17);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.035));box-shadow:var(--shadow),inset 0 1px rgba(255,255,255,.12);backdrop-filter:blur(25px);padding:18px;position:relative;z-index:2;transform:rotate(1deg);transition:.5s}
+.photo-card:hover{transform:rotate(0) translateY(-8px)}.photo{height:100%;border-radius:22px;overflow:hidden;background:#14162a;position:relative}.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) contrast(1.03)}
+.badge{position:absolute;padding:13px 16px;border:1px solid var(--line);background:rgba(19,20,45,.72);backdrop-filter:blur(18px);border-radius:15px;box-shadow:0 15px 45px rgba(0,0,0,.3);font-size:14px;display:flex;align-items:center;gap:9px;z-index:4}.b1{top:50px;left:-65px}.b2{top:95px;right:-55px}.b3{bottom:85px;left:-60px}.b4{bottom:45px;right:-70px}
+.badge strong{display:block}.icon{font-size:22px}.section{padding:70px 0}.glass-section{border:1px solid var(--line);border-radius:30px;background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:var(--shadow);backdrop-filter:blur(22px);padding:50px}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:60px}.eyebrow{display:flex;gap:10px;align-items:center;color:#c9cce0;font-size:14px}.eyebrow .dot{width:7px;height:7px}h2{font:700 clamp(38px,4.4vw,58px)/1 "Space Grotesk";letter-spacing:-3px;margin:18px 0}.copy{color:var(--muted);line-height:1.8;max-width:650px}.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;border:1px solid var(--line);border-radius:17px;overflow:hidden;background:rgba(255,255,255,.035)}.fact{padding:18px;border-right:1px solid var(--line)}.fact:last-child{border:0}.fact small{display:block;color:#858ba9;margin-bottom:7px}.fact b{font-size:15px}
+.hobbies{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.hobby{min-height:230px;padding:24px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.035);transition:.4s}.hobby:hover{transform:translateY(-7px);background:rgba(255,255,255,.06);box-shadow:0 20px 60px rgba(0,0,0,.25)}.hobby .big{font-size:42px}.hobby h3{margin:30px 0 8px;font:600 19px "Space Grotesk"}.hobby p{margin:0;color:var(--muted);line-height:1.6}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}.skill{padding:24px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.035)}.skill h3{font-family:"Space Grotesk";margin:12px 0 7px}.skill p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+footer{padding:55px 0 70px;text-align:center;color:#7f849e}footer strong{color:#dce0f4}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.reveal.show{opacity:1;transform:none}
+.cursor{position:fixed;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(132,91,255,.12),transparent 65%);pointer-events:none;transform:translate(-50%,-50%);z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:900px){.hero,.grid2{grid-template-columns:1fr}.hero{padding-top:40px}.visual{order:-1;height:480px}.photo-card{width:330px;height:390px}.orbit{width:390px;height:390px}.b1{left:-5px}.b2{right:-10px}.b3{left:-5px}.b4{right:-15px}.navlinks{display:none}.facts{grid-template-columns:1fr 1fr}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--line)}.skills{grid-template-columns:1fr}}
+@media(max-width:560px){.container{width:min(100% - 24px,1180px)}.navbtn{display:none}h1{letter-spacing:-3px}.glass-section{padding:28px 20px}.visual{height:430px}.photo-card{width:280px;height:350px}.orbit{width:320px;height:320px}.badge{font-size:12px;padding:10px}.b1{top:45px}.b2{top:75px}.b3{bottom:70px}.b4{bottom:35px}.hobbies{grid-template-columns:1fr}.facts{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<nav><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+<a class="logo" href="#home">Divya<span style="color:var(--pink)">.</span></a>
+<div class="navlinks"><a class="active" href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+<a class="navbtn" href="mailto:divya@example.com">Let's Connect ↗</a>
+</div></nav>
+
+<main>
+<section class="hero container" id="home">
+<div class="reveal">
+<div class="kicker"><span class="dot"></span>CSE Student &nbsp;|&nbsp; Developer &nbsp;|&nbsp; Creative</div>
+<h1>Hi, I’m <span class="gradient">Divya.</span><br>I build things for web.</h1>
+<p class="lead">A Computer Science student at VCET who loves turning ideas into polished digital experiences, solving problems and learning by building.</p>
+<div class="actions"><a class="primary" href="#skills">Explore My Skills&nbsp; →</a><a class="ghost" href="#about">About Me&nbsp; ↓</a></div>
+<div class="socials"><a href="https://github.com/" target="_blank" aria-label="GitHub">⌘</a><a href="https://linkedin.com/" target="_blank" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">◎</a><a href="mailto:divya@example.com" aria-label="Email">✉</a></div>
+</div>
+<div class="visual reveal">
+<div class="orbit"></div>
+<div class="badge b1"><span class="icon">🐍</span><span><strong>Python</strong>Build & automate</span></div>
+<div class="badge b2"><span class="icon">☕</span><span><strong>Java</strong>Logic & OOP</span></div>
+<div class="badge b3"><span class="icon">⌘</span><span><strong>Web</strong>Development</span></div>
+<div class="badge b4"><span class="icon">✦</span><span><strong>Creative</strong>Problem solver</span></div>
+<div class="photo-card"><div class="photo"><img src="hero.png" alt="Divya portfolio visual"></div></div>
+</div>
+</section>
+
+<section class="section container" id="about">
+<div class="glass-section reveal"><div class="grid2">
+<div><div class="eyebrow"><span class="dot"></span>About Me</div><h2>Get to know <span class="gradient">me!</span></h2>
+<p class="copy">I’m Divya, a CSE student at VCET with a strong curiosity for technology and creativity. I enjoy solving problems, building web applications, experimenting with code, and making ideas come to life.</p>
+<div class="facts"><div class="fact"><small>College</small><b>VCET</b></div><div class="fact"><small>Domain</small><b>CSE</b></div><div class="fact"><small>Focus</small><b>Web Dev</b></div><div class="fact"><small>Role</small><b>Student</b></div></div>
+</div>
+<div><div class="eyebrow"><span class="dot"></span>My Hobbies</div><div class="hobbies"><article class="hobby"><div class="big">🎬</div><h3>Editing Videos</h3><p>I love storytelling through edits and creating visuals that connect.</p></article><article class="hobby"><div class="big">🍔</div><h3>Eating Food</h3><p>Exploring new cuisines is my therapy, reward, and happiness.</p></article></div></div>
+</div></div>
+</section>
+
+<section class="section container" id="skills"><div class="glass-section reveal">
+<div class="eyebrow"><span class="dot"></span>What I Work With</div><h2>My <span class="gradient">toolbox.</span></h2>
+<div class="skills"><article class="skill"><div class="big">🐍</div><h3>Python</h3><p>Problem solving, scripting, automation and building practical programs.</p></article><article class="skill"><div class="big">☕</div><h3>Java</h3><p>Object-oriented programming, clean logic and core development concepts.</p></article><article class="skill"><div class="big">⌘</div><h3>Web Development</h3><p>Creating responsive, interactive interfaces with modern HTML, CSS and JavaScript.</p></article></div>
+</div></section>
+
+<section class="section container" id="contact"><div class="glass-section reveal" style="text-align:center">
+<div class="eyebrow" style="justify-content:center"><span class="dot"></span>Let's Build Something</div><h2>Have an idea? <span class="gradient">Let’s talk.</span></h2>
+<p class="copy" style="margin:0 auto 28px">Whether it’s a project, collaboration, or just a conversation about tech — I’d love to hear from you.</p>
+<a class="primary" href="mailto:divya@example.com">Say Hello&nbsp; →</a>
+</div></section>
+</main>
+<footer id="footer">Designed & built with curiosity by <strong>Divya</strong> · CSE @ VCET</footer>
+<script>
+const cursor=document.getElementById('cursor');
+window.addEventListener('pointermove',e=>{cursor.animate({left:e.clientX+'px',top:e.clientY+'px'},{duration:350,fill:'forwards'})});
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>obs.observe(e));
+const links=[...document.querySelectorAll('.navlinks a')];
+const sections=[...document.querySelectorAll('main section[id]')];
+window.addEventListener('scroll',()=>{let y=scrollY+160; let current=sections.reduce((a,s)=>s.offsetTop<=y?s:a,sections[0]);links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+current.id))});
+</script>
+</body></html>
